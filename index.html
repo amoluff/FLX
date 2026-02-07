@@ -240,6 +240,221 @@
             margin: 0 auto;
         }
 
+        .section-title {
+            text-align: center;
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 60px 0 40px;
+            background: linear-gradient(135deg, #bb00ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #bb00ff, transparent);
+            border-radius: 2px;
+        }
+        
+        .video-wrapper {
+            max-width: 900px;
+            margin: 0 auto 60px;
+        }
+        
+        .video-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(187, 0, 255, 0.2);
+        }
+        
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(187, 0, 255, 0.4);
+            border-color: #bb00ff;
+        }
+        
+        .video-container {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(187, 0, 255, 0.05), rgba(255, 0, 255, 0.02));
+        }
+        
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .caption {
+            padding: 25px;
+            color: white;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            background: rgba(187, 0, 255, 0.05);
+        }
+
+        /* قسم الأوامر */
+        .commands-section {
+            margin: 80px 0;
+        }
+
+        .commands-intro {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 0 20px;
+        }
+
+        .commands-intro-text {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .commands-categories {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .category-section {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(187, 0, 255, 0.2);
+        }
+
+        .category-title {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #bb00ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+        }
+
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .command-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(187, 0, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .command-card:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 25px rgba(187, 0, 255, 0.3);
+            border-color: #bb00ff;
+        }
+
+        .command-name {
+            color: #bb00ff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .command-desc {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* قسم التذاكر */
+        .ticket-section {
+            margin: 60px 0;
+        }
+
+        .ticket-highlight {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid rgba(187, 0, 255, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .ticket-title {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #bb00ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .ticket-desc {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .ticket-command {
+            display: inline-block;
+            background: rgba(187, 0, 255, 0.15);
+            color: #bb00ff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: 1px solid rgba(187, 0, 255, 0.3);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 25px 0;
+            margin-top: 80px;
+            border-top: 1px solid rgba(187, 0, 255, 0.3);
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+        
+        .footer-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
         @media (max-width: 768px) {
             .intro-title { font-size: 2rem; }
             .intro-text { font-size: 1.1rem; }
@@ -247,6 +462,11 @@
             .bot-icon { width: 130px; height: 130px; }
             .play-symbol { border-width: 25px 0 25px 40px; margin-right: -10px; }
             .features-grid { grid-template-columns: 1fr; }
+            .video-container { height: 350px; }
+            .caption { padding: 20px; font-size: 1rem; }
+            .section-title { font-size: 1.8rem; }
+            .commands-grid { grid-template-columns: 1fr; }
+            .category-title { font-size: 1.5rem; }
         }
 
         @media (max-width: 480px) {
@@ -254,6 +474,9 @@
             .header-content { flex-direction: column; gap: 10px; }
             .logo { font-size: 1.4rem; }
             .add-bot-btn { font-size: 0.9rem; padding: 10px 25px; }
+            .video-container { height: 250px; }
+            .caption { padding: 18px; font-size: 0.95rem; }
+            .section-title { font-size: 1.6rem; }
         }
     </style>
 </head>
@@ -282,7 +505,7 @@
         <div class="intro-section">
             <h1 class="intro-title">حماية قوية لخادمك على Discord</h1>
             <p class="intro-text">
-                FlixerX هو بوت حماية متطور وسريع يوفر لخادمك أقصى درجات الأمان من الهجمات والتخريب، 
+                FlixerX هو بوت حماية متطور وسريع يوفر لخادمك أقصى درجات الأمان من الهجمات والتخريب،
                 مع ميزات إضافية للأذكار الإسلامية. بوت موثوق يدعم اللغة العربية بالكامل ويعمل بكفاءة عالية.
             </p>
         </div>
@@ -316,148 +539,288 @@
         <div class="trust-section">
             <h2 class="trust-title">لماذا تثق في FlixerX؟</h2>
             <p class="trust-text">
-                نحن نضع خصوصيتك وأمانك في المقام الأول. البوت لا يقوم بحفظ أي بيانات خاصة أو محادثات من خادمك. 
-                كل ما يفعله هو حمايتك وتوفير الخدمات المطلوبة دون أي تدخل في خصوصيتك. 
+                نحن نضع خصوصيتك وأمانك في المقام الأول. البوت لا يقوم بحفظ أي بيانات خاصة أو محادثات من خادمك.
+                كل ما يفعله هو حمايتك وتوفير الخدمات المطلوبة دون أي تدخل في خصوصيتك.
                 استخدمه بكل ثقة وطمأنينة! 🔒
             </p>
         </div>
- <h2 class="section-title">شرح مميزات البوت</h2>
- 
- <div class="video-wrapper">
- <div class="video-card">
- <div class="video-container">
- <iframe src="https://www.youtube.com/embed/BBxrBp4AIhw" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
- </div>
- <div class="caption">
- دليل شامل عن ميزات حماية البوت - تعلم كيف تحمي سيرفرك من الهجمات والتعديلات غير المصرح بها
- </div>
- </div>
- </div>
- </div>
- 
- <footer>
- <div class="footer-content">
- <p class="footer-text">© 2025 FlixerX - جميع الحقوق محفوظة</p>
- </div>
- </footer>
- 
- <style>
- .section-title {
- text-align: center;
- color: white;
- font-size: 2.2rem;
- font-weight: 800;
- margin: 60px 0 40px;
- background: linear-gradient(135deg, #bb00ff, #ff00ff);
- -webkit-background-clip: text;
- -webkit-text-fill-color: transparent;
- position: relative;
- padding-bottom: 20px;
- }
- 
- .section-title::after {
- content: '';
- position: absolute;
- bottom: 0;
- left: 50%;
- transform: translateX(-50%);
- width: 80px;
- height: 3px;
- background: linear-gradient(90deg, transparent, #bb00ff, transparent);
- border-radius: 2px;
- }
- 
- .video-wrapper {
- max-width: 900px;
- margin: 0 auto;
- }
- 
- .video-card {
- background: rgba(255, 255, 255, 0.03);
- backdrop-filter: blur(10px);
- border-radius: 20px;
- overflow: hidden;
- box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
- transition: all 0.3s ease;
- border: 1px solid rgba(187, 0, 255, 0.2);
- }
- 
- .video-card:hover {
- transform: translateY(-8px);
- box-shadow: 0 15px 50px rgba(187, 0, 255, 0.4);
- border-color: #bb00ff;
- }
- 
- .video-container {
- width: 100%;
- height: 500px;
- background: linear-gradient(135deg, rgba(187, 0, 255, 0.05), rgba(255, 0, 255, 0.02));
- }
- 
- .video-container iframe {
- width: 100%;
- height: 100%;
- border: none;
- }
- 
- .caption {
- padding: 25px;
- color: white;
- text-align: center;
- font-size: 1.1rem;
- line-height: 1.7;
- background: rgba(187, 0, 255, 0.05);
- }
- 
- footer {
- background: rgba(0, 0, 0, 0.6);
- backdrop-filter: blur(10px);
- padding: 25px 0;
- margin-top: 80px;
- border-top: 1px solid rgba(187, 0, 255, 0.3);
- }
- 
- .footer-content {
- max-width: 1200px;
- margin: 0 auto;
- padding: 0 20px;
- text-align: center;
- }
- 
- .footer-text {
- color: rgba(255, 255, 255, 0.7);
- font-size: 0.95rem;
- }
- 
- @media (max-width: 768px) {
- .video-container {
- height: 350px;
- }
- 
- .caption {
- padding: 20px;
- font-size: 1rem;
- }
- 
- .section-title {
- font-size: 1.8rem;
- }
- }
- 
- @media (max-width: 480px) {
- .video-container {
- height: 250px;
- }
- 
- .caption {
- padding: 18px;
- font-size: 0.95rem;
- }
- 
- .section-title {
- font-size: 1.6rem;
- }
- }
- </style>
- </body>
- </html>
+
+        <h2 class="section-title">شروحات الفيديو</h2>
+        
+        <div class="video-wrapper">
+            <div class="video-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/BBxrBp4AIhw" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="caption">
+                    دليل شامل عن ميزات حماية البوت - تعلم كيف تحمي سيرفرك من الهجمات والتعديلات غير المصرح بها
+                </div>
+            </div>
+        </div>
+
+        <div class="video-wrapper">
+            <div class="video-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/BBxrBp4AIhw" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="caption">
+                    شرح تفصيلي إضافي لميزات FlixerX - اكتشف المزيد من الإمكانيات القوية للبوت
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم الأوامر -->
+        <div class="commands-section">
+            <h2 class="section-title">أوامر البوت الشاملة</h2>
+            
+            <div class="commands-intro">
+                <p class="commands-intro-text">
+                    يوفر لك FlixerX مجموعة كاملة من الأوامر القوية لإدارة سيرفرك بكفاءة عالية. 
+                    جميع الأوامر سهلة الاستخدام ومصممة خصيصاً للمجتمع العربي.
+                    اكتشف القوة الحقيقية للتحكم الكامل في خادمك! 🚀
+                </p>
+            </div>
+
+            <div class="commands-categories">
+                <!-- أوامر الإدارة والحماية -->
+                <div class="category-section">
+                    <h3 class="category-title">
+                        <span class="category-icon">🛡️</span>
+                        أوامر الإدارة والحماية
+                    </h3>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-name">/ban</div>
+                            <div class="command-desc">حظر عضو من السيرفر نهائياً - حماية قوية ضد المخربين والمزعجين</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/unban</div>
+                            <div class="command-desc">إلغاء الحظر عن عضو محظور مسبقاً - امنح فرصة ثانية</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/kick</div>
+                            <div class="command-desc">طرد عضو من السيرفر - إجراء تحذيري سريع وفعال</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/timeout</div>
+                            <div class="command-desc">كتم عضو لمدة محددة - وسيلة مثالية لتهدئة النقاشات الحادة</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/untimeout</div>
+                            <div class="command-desc">إلغاء الكتم عن عضو - إعادة صلاحيات التحدث فوراً</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/warn</div>
+                            <div class="command-desc">إعطاء تحذير رسمي لعضو - نظام تحذيرات احترافي لإدارة السلوكيات</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/warnings</div>
+                            <div class="command-desc">عرض تحذيرات عضو معين - تتبع سجل المخالفات بسهولة</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/remove-warn</div>
+                            <div class="command-desc">حذف تحذير من عضو - امسح السجل ومنح بداية جديدة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أوامر إدارة القنوات -->
+                <div class="category-section">
+                    <h3 class="category-title">
+                        <span class="category-icon">🔒</span>
+                        أوامر إدارة القنوات
+                    </h3>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-name">/lock</div>
+                            <div class="command-desc">قفل القناة - امنع الأعضاء من الكتابة في حالات الطوارئ</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/unlock</div>
+                            <div class="command-desc">فتح القناة - اسمح بالكتابة من جديد بعد القفل</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/hide</div>
+                            <div class="command-desc">إخفاء القناة - اجعل القناة غير مرئية للأعضاء العاديين</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/show</div>
+                            <div class="command-desc">إظهار القناة - اجعل القناة المخفية مرئية مرة أخرى</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/clear</div>
+                            <div class="command-desc">حذف عدد محدد من الرسائل - تنظيف سريع للقنوات المزدحمة</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/protection</div>
+                            <div class="command-desc">كشف مستوى حماية القناة - تأكد من إعدادات الأمان</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أوامر المعلومات والعرض -->
+                <div class="category-section">
+                    <h3 class="category-title">
+                        <span class="category-icon">📊</span>
+                        أوامر المعلومات والعرض
+                    </h3>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-name">/avatar</div>
+                            <div class="command-desc">عرض صورة البروفايل بجودة عالية - شاهد أفاتار أي عضو</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/server-avatar</div>
+                            <div class="command-desc">عرض أفاتار السيرفر المخصص - صورة البروفايل الخاصة بالسيرفر</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/banner</div>
+                            <div class="command-desc">عرض بانر العضو - شاهد الخلفية الشخصية للأعضاء</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/server-banner</div>
+                            <div class="command-desc">عرض بانر السيرفر - خلفية الخادم الاحترافية</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/server-icon</div>
+                            <div class="command-desc">عرض أيقونة السيرفر - لوجو الخادم بدقة عالية</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/user-info</div>
+                            <div class="command-desc">عرض معلومات تفصيلية عن أي عضو - تاريخ الانضمام، الرتب، والمزيد</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/server-info</div>
+                            <div class="command-desc">عرض معلومات السيرفر الكاملة - إحصائيات شاملة عن خادمك</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أوامر الرتب والرسائل -->
+                <div class="category-section">
+                    <h3 class="category-title">
+                        <span class="category-icon">👑</span>
+                        أوامر الرتب والرسائل
+                    </h3>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-name">/role</div>
+                            <div class="command-desc">منح أو إزالة رتبة من عضو - إدارة الصلاحيات بكل سهولة</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/say</div>
+                            <div class="command-desc">إرسال رسالة من البوت - انشر إعلانات رسمية باسم البوت</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/embed</div>
+                            <div class="command-desc">إنشاء رسالة مدمجة احترافية - تصميمات جذابة وملونة</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/embed-edit</div>
+                            <div class="command-desc">تعديل رسالة مدمجة موجودة - حدّث إعلاناتك بسهولة</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/dm</div>
+                            <div class="command-desc">إرسال رسالة خاصة لأي عضو - تواصل مباشر وسري</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أوامر الميزات الخاصة -->
+                <div class="category-section">
+                    <h3 class="category-title">
+                        <span class="category-icon">✨</span>
+                        الميزات الخاصة والمتقدمة
+                    </h3>
+                    <div class="commands-grid">
+                        <div class="command-card">
+                            <div class="command-name">/search-script</div>
+                            <div class="command-desc">تفعيل/إلغاء نظام البحث في السكربتات - ميزة بحث ذكية ومتطورة</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/بحث-السكربتات</div>
+                            <div class="command-desc">نفس الأمر السابق بالعربية - سهولة أكبر للمستخدمين العرب</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/random-scripts</div>
+                            <div class="command-desc">تفعيل/إلغاء السكربتات العشوائية - محتوى متنوع ومميز</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/suggestions</div>
+                            <div class="command-desc">تفعيل نظام الاقتراحات - اجمع أفكار أعضائك بطريقة منظمة</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/اقتراحات</div>
+                            <div class="command-desc">نفس الأمر السابق بالعربية - راحة أكبر في الاستخدام</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/bad-words</div>
+                            <div class="command-desc">عرض قائمة الكلمات السيئة - نظام فلترة تلقائي للمحتوى المسيء</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/auto-aline</div>
+                            <div class="command-desc">تفعيل/إلغاء الخط التلقائي - فواصل جميلة بين الرسائل</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/auto-message</div>
+                            <div class="command-desc">نظام الرسائل التلقائية - رسائل دورية لتفاعل مستمر</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/tax</div>
+                            <div class="command-desc">حساب الضريبة - أداة مفيدة لحسابات البيع والشراء</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/evaluation</div>
+                            <div class="command-desc">تفعيل نظام التقييمات - اجمع آراء الأعضاء بطريقة احترافية</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/نظام-التقييمات</div>
+                            <div class="command-desc">نفس الأمر السابق بالعربية - تقييمات شاملة بلغتك</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/athkar</div>
+                            <div class="command-desc">تفعيل الأذكار التلقائية - أذكار إسلامية تُرسل تلقائياً كل 15 دقيقة</div>
+                        </div>
+                        <div class="command-card">
+                            <div class="command-name">/help</div>
+                            <div class="command-desc">عرض قائمة المساعدة الكاملة - دليل شامل لجميع أوامر البوت</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم التذاكر -->
+        <div class="ticket-section">
+            <div class="ticket-highlight">
+                <h3 class="ticket-title">🎫 نظام التذاكر الاحترافي</h3>
+                <p class="ticket-desc">
+                    نظام تذاكر متطور يساعدك على تنظيم استفسارات ومشاكل الأعضاء بشكل احترافي. 
+                    كل عضو يمكنه فتح تذكرة خاصة للتواصل مع الإدارة بسرية وخصوصية تامة. 
+                    مثالي لخوادم الدعم الفني والمجتمعات الكبيرة!
+                </p>
+                <div class="ticket-command">/ticket</div>
+            </div>
+
+            <div class="video-wrapper">
+                <div class="video-card">
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/CzM2NP_XwbI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="caption">
+                        شرح تفصيلي لنظام التذاكر - تعلم كيفية إعداد وإدارة نظام دعم فني احترافي في سيرفرك
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">© 2025 FlixerX - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+</body>
+</html>
