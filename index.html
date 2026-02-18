@@ -3,824 +3,679 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FlixerX - بوت حماية Discord</title>
+    <title>FlixerX - البوت المتكامل</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            background: #000;
-            min-height: 100vh;
             font-family: 'Cairo', sans-serif;
+            background: #000000;
+            color: #fff;
+            line-height: 1.6;
             overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
         }
-        
-        .bg-animation {
+        .background-shapes {
             position: fixed;
-            width: 100%;
-            height: 100%;
             top: 0;
             left: 0;
-            z-index: -1;
-            background: radial-gradient(circle at 20% 50%, rgba(187, 0, 255, 0.1) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
-            animation: bgPulse 10s ease infinite;
-        }
-
-        @keyframes bgPulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-
-        header {
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(10px);
-            padding: 20px 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(187, 0, 255, 0.3);
-        }
-        
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.6rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #bb00ff, #ff00ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 1px;
-        }
-        
-        .add-bot-btn {
-            color: white;
-            text-decoration: none;
-            font-size: 1rem;
-            font-weight: 700;
-            padding: 12px 30px;
-            border: 2px solid #bb00ff;
-            border-radius: 50px;
-            background: linear-gradient(135deg, #bb00ff, #ff00ff);
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 20px rgba(187, 0, 255, 0.3);
-        }
-        
-        .add-bot-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(187, 0, 255, 0.5);
-        }
-
-        .hero-section {
-            padding: 60px 20px 40px;
-            text-align: center;
-        }
-
-        .bot-logo-container {
-            position: relative;
-            width: 250px;
-            height: 250px;
-            margin: 0 auto 40px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .bot-ring {
-            position: absolute;
             width: 100%;
             height: 100%;
-            border: 2px solid transparent;
-            border-top-color: #bb00ff;
-            border-right-color: #ff00ff;
-            border-radius: 50%;
-            animation: rotate 4s linear infinite;
+            z-index: -1;
+            overflow: hidden;
         }
-
-        @keyframes rotate {
-            to { transform: rotate(360deg); }
-        }
-
-        .bot-icon {
-            position: relative;
-            z-index: 10;
-            width: 160px;
-            height: 160px;
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(10px);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 0 40px rgba(187, 0, 255, 0.6);
-            border: 2px solid rgba(187, 0, 255, 0.5);
-            animation: pulse 3s ease infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(187, 0, 255, 0.6); }
-            50% { transform: scale(1.05); box-shadow: 0 0 60px rgba(187, 0, 255, 0.8); }
-        }
-
-        .play-symbol {
+        .triangle-1 {
+            position: absolute;
             width: 0;
             height: 0;
-            border-style: solid;
-            border-width: 30px 0 30px 50px;
-            border-color: transparent transparent transparent #bb00ff;
-            filter: drop-shadow(0 0 15px rgba(187, 0, 255, 0.8));
-            margin-right: -12px;
+            border-left: 400px solid transparent;
+            border-right: 400px solid transparent;
+            border-bottom: 700px solid rgba(187, 0, 255, 0.05);
+            transform: rotate(25deg);
+            top: -250px;
+            right: -200px;
+            animation: moveTriangle1 22s infinite ease-in-out;
         }
-
+        .triangle-2 {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 350px solid transparent;
+            border-right: 350px solid transparent;
+            border-bottom: 600px solid rgba(255, 0, 255, 0.04);
+            transform: rotate(-10deg);
+            bottom: -200px;
+            left: -150px;
+            animation: moveTriangle2 28s infinite ease-in-out;
+        }
+        .triangle-3 {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 200px solid transparent;
+            border-right: 200px solid transparent;
+            border-bottom: 350px solid rgba(138, 43, 226, 0.03);
+            transform: rotate(45deg);
+            top: 40%;
+            right: 15%;
+            animation: moveTriangle3 18s infinite ease-in-out reverse;
+        }
+        @keyframes moveTriangle1 {
+            0%, 100% { transform: rotate(25deg) translateY(0) translateX(0); }
+            50% { transform: rotate(30deg) translateY(-30px) translateX(20px); }
+        }
+        @keyframes moveTriangle2 {
+            0%, 100% { transform: rotate(-10deg) translateY(0) translateX(0); }
+            50% { transform: rotate(-5deg) translateY(30px) translateX(-25px); }
+        }
+        @keyframes moveTriangle3 {
+            0%, 100% { transform: rotate(45deg) scale(1); opacity: 0.03; }
+            50% { transform: rotate(55deg) scale(1.1); opacity: 0.06; }
+        }
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: #bb00ff;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            animation: particleFloat 10s infinite;
+            box-shadow: 0 0 15px #bb00ff, 0 0 30px #ff00ff;
+        }
+        .particle:nth-child(1) { left: 15%; animation-delay: 1s; }
+        .particle:nth-child(2) { left: 35%; animation-delay: 4s; animation-duration: 14s; }
+        .particle:nth-child(3) { left: 55%; animation-delay: 2s; animation-duration: 12s; }
+        .particle:nth-child(4) { left: 75%; animation-delay: 6s; animation-duration: 11s; }
+        .particle:nth-child(5) { left: 90%; animation-delay: 3s; animation-duration: 15s; }
+        .particle:nth-child(6) { left: 5%; animation-delay: 7s; animation-duration: 13s; }
+        .particle:nth-child(7) { left: 45%; animation-delay: 5s; animation-duration: 16s; }
+        .particle:nth-child(8) { left: 68%; animation-delay: 8s; animation-duration: 10s; }
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) translateX(80px); opacity: 0; }
+        }
         .container {
+            position: relative;
+            z-index: 10;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 20px;
-        }
-
-        .intro-section {
-            text-align: center;
-            margin: 40px 0;
-        }
-
-        .intro-title {
-            font-size: 2.5rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #bb00ff, #ff00ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 20px;
-            line-height: 1.3;
-        }
-
-        .intro-text {
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 1.2rem;
-            line-height: 1.8;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin: 60px 0;
-        }
-
-        .feature-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 30px;
-            border: 1px solid rgba(187, 0, 255, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 40px rgba(187, 0, 255, 0.3);
-            border-color: #bb00ff;
-        }
-
-        .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-        }
-
-        .feature-title {
-            color: white;
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .feature-desc {
-            color: rgba(255, 255, 255, 0.75);
-            font-size: 1.05rem;
-            line-height: 1.6;
-        }
-
-        .trust-section {
-            background: rgba(255, 255, 255, 0.02);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 40px 30px;
-            margin: 60px 0;
-            border: 1px solid rgba(187, 0, 255, 0.2);
-            text-align: center;
-        }
-
-        .trust-title {
-            color: white;
-            font-size: 1.8rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #bb00ff, #ff00ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .trust-text {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 1.1rem;
-            line-height: 1.8;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            color: white;
-            font-size: 2.2rem;
-            font-weight: 800;
-            margin: 60px 0 40px;
-            background: linear-gradient(135deg, #bb00ff, #ff00ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            position: relative;
-            padding-bottom: 20px;
-        }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 3px;
-            background: linear-gradient(90deg, transparent, #bb00ff, transparent);
-            border-radius: 2px;
-        }
-        
-        .video-wrapper {
-            max-width: 900px;
-            margin: 0 auto 60px;
-        }
-        
-        .video-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
-            transition: all 0.3s ease;
-            border: 1px solid rgba(187, 0, 255, 0.2);
-        }
-        
-        .video-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 50px rgba(187, 0, 255, 0.4);
-            border-color: #bb00ff;
-        }
-        
-        .video-container {
-            width: 100%;
-            height: 500px;
-            background: linear-gradient(135deg, rgba(187, 0, 255, 0.05), rgba(255, 0, 255, 0.02));
-        }
-        
-        .video-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-        
-        .caption {
-            padding: 25px;
-            color: white;
-            text-align: center;
-            font-size: 1.1rem;
-            line-height: 1.7;
-            background: rgba(187, 0, 255, 0.05);
-        }
-
-        /* قسم الأوامر */
-        .commands-section {
-            margin: 80px 0;
-        }
-
-        .commands-intro {
-            text-align: center;
-            margin-bottom: 50px;
-            padding: 0 20px;
-        }
-
-        .commands-intro-text {
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 1.2rem;
-            line-height: 1.8;
-            max-width: 800px;
-            margin: 0 auto 30px;
-        }
-
-        .commands-categories {
+            padding: 2rem 1.5rem;
             display: flex;
             flex-direction: column;
-            gap: 40px;
+            min-height: 100vh;
         }
-
-        .category-section {
-            background: rgba(255, 255, 255, 0.02);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 30px;
-            border: 1px solid rgba(187, 0, 255, 0.2);
-        }
-
-        .category-title {
-            color: white;
-            font-size: 1.8rem;
-            font-weight: 800;
-            margin-bottom: 25px;
-            background: linear-gradient(135deg, #bb00ff, #ff00ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .hero {
             display: flex;
+            flex-direction: column;
+            justify-content: center;
             align-items: center;
-            gap: 12px;
+            text-align: center;
+            min-height: 80vh;
+            padding: 2rem 0;
         }
-
-        .category-icon {
-            font-size: 2rem;
+        .bot-shape {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 40px #bb00ff) drop-shadow(0 0 80px #ff00ff);
+            animation: shapeFloat 4s ease-in-out infinite, shapeGlow 2.5s ease-in-out infinite;
+            background: transparent;
         }
-
-        .commands-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
+        @keyframes shapeFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
         }
-
-        .command-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 20px;
-            border: 1px solid rgba(187, 0, 255, 0.15);
-            transition: all 0.3s ease;
+        @keyframes shapeGlow {
+            0%, 100% { filter: drop-shadow(0 0 40px #bb00ff) drop-shadow(0 0 80px #ff00ff); }
+            50% { filter: drop-shadow(0 0 70px #bb00ff) drop-shadow(0 0 140px #ff00ff); }
         }
-
-        .command-card:hover {
-            transform: translateX(-5px);
-            box-shadow: 0 5px 25px rgba(187, 0, 255, 0.3);
-            border-color: #bb00ff;
-        }
-
-        .command-name {
-            color: #bb00ff;
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            font-family: 'Courier New', monospace;
-        }
-
-        .command-desc {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 1rem;
-            line-height: 1.6;
-        }
-
-        /* قسم التذاكر */
-        .ticket-section {
-            margin: 60px 0;
-        }
-
-        .ticket-highlight {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 30px;
-            border: 2px solid rgba(187, 0, 255, 0.3);
-            margin-bottom: 30px;
-        }
-
-        .ticket-title {
-            color: white;
-            font-size: 1.8rem;
+        .hero h1 {
+            font-size: 4.2rem;
             font-weight: 800;
-            margin-bottom: 15px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #bb00ff, #ff00ff, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: titleAppear 1.2s ease-out;
+            letter-spacing: 1px;
+            text-shadow: 0 0 30px rgba(187, 0, 255, 0.5);
+        }
+        @keyframes titleAppear {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin-bottom: 2.5rem;
+            color: #d0d0d0;
+            animation: fadeUp 1.5s ease-out 0.2s backwards;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .buttons {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 1.5rem;
+            animation: fadeUp 1.8s ease-out 0.4s backwards;
+        }
+        .btn {
+            text-decoration: none;
+            padding: 1rem 2.8rem;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #bb00ff, #ff00ff);
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(187, 0, 255, 0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-7px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(187, 0, 255, 0.7);
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid #bb00ff;
+            color: #fff;
+        }
+        .btn-outline:hover {
+            background: rgba(187, 0, 255, 0.15);
+            transform: translateY(-7px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(187, 0, 255, 0.3);
+            border-color: #ff00ff;
+        }
+        .features {
+            padding: 5rem 0;
+        }
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 4rem;
             background: linear-gradient(135deg, #bb00ff, #ff00ff);
             -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
         }
-
-        .ticket-desc {
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 1.1rem;
-            line-height: 1.7;
-            margin-bottom: 20px;
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
         }
-
-        .ticket-command {
-            display: inline-block;
-            background: rgba(187, 0, 255, 0.15);
-            color: #bb00ff;
-            padding: 10px 20px;
-            border-radius: 10px;
-            font-family: 'Courier New', monospace;
-            font-size: 1.2rem;
-            font-weight: 700;
+        .feature-card {
+            background: rgba(20, 20, 30, 0.3);
+            backdrop-filter: blur(12px);
             border: 1px solid rgba(187, 0, 255, 0.3);
-        }
-
-        footer {
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(10px);
-            padding: 25px 0;
-            margin-top: 80px;
-            border-top: 1px solid rgba(187, 0, 255, 0.3);
-        }
-        
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+            border-radius: 30px;
+            padding: 2.5rem 1.5rem;
             text-align: center;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
         }
-        
-        .footer-text {
-            color: rgba(255, 255, 255, 0.7);
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(187, 0, 255, 0.15), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .feature-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #ff00ff;
+            box-shadow: 0 25px 60px rgba(187, 0, 255, 0.4);
+        }
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #bb00ff, #ff00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        .feature-card p {
+            color: #b0b0b0;
+            line-height: 1.7;
             font-size: 0.95rem;
         }
-
-        @media (max-width: 768px) {
-            .intro-title { font-size: 2rem; }
-            .intro-text { font-size: 1.1rem; }
-            .bot-logo-container { width: 200px; height: 200px; }
-            .bot-icon { width: 130px; height: 130px; }
-            .play-symbol { border-width: 25px 0 25px 40px; margin-right: -10px; }
-            .features-grid { grid-template-columns: 1fr; }
-            .video-container { height: 350px; }
-            .caption { padding: 20px; font-size: 1rem; }
-            .section-title { font-size: 1.8rem; }
-            .commands-grid { grid-template-columns: 1fr; }
-            .category-title { font-size: 1.5rem; }
+        .commands-link-btn {
+            display: inline-block;
+            margin-top: 1.2rem;
+            padding: 0.6rem 1.5rem;
+            background: rgba(187, 0, 255, 0.2);
+            border: 1px solid #bb00ff;
+            border-radius: 50px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
         }
-
+        .commands-link-btn:hover {
+            background: linear-gradient(135deg, #bb00ff, #ff00ff);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(187, 0, 255, 0.4);
+        }
+        .commands-link-btn i {
+            margin-right: 0.5rem;
+            font-size: 0.8rem;
+        }
+        .privacy-link-section {
+            padding: 4rem 0 6rem;
+            text-align: center;
+        }
+        .privacy-card {
+            background: rgba(30, 20, 40, 0.4);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(187, 0, 255, 0.3);
+            border-radius: 50px;
+            padding: 3rem 4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            transition: all 0.5s ease;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        .privacy-card:hover {
+            border-color: #ff00ff;
+            transform: scale(1.02);
+            box-shadow: 0 25px 50px rgba(187, 0, 255, 0.3);
+        }
+        .privacy-card i {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #bb00ff, #ff00ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+        }
+        .privacy-card h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        .privacy-card p {
+            color: #c0c0c0;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .privacy-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            background: linear-gradient(135deg, #bb00ff, #ff00ff);
+            color: #fff;
+            text-decoration: none;
+            padding: 1.2rem 3rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(187, 0, 255, 0.4);
+            border: none;
+            margin-top: 1rem;
+        }
+        .privacy-link-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 0, 255, 0.6);
+        }
+        .privacy-link-btn i {
+            font-size: 1.5rem;
+            margin: 0;
+            background: none;
+            color: white;
+        }
+        .footer {
+            margin-top: auto;
+            padding: 2.5rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(187, 0, 255, 0.2);
+        }
+        .footer p {
+            color: #8080a0;
+            font-size: 1rem;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: #c0c0c0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+        .footer-links a:hover {
+            color: #ff00ff;
+        }
+        
+        /* قسم جميع الأوامر */
+        .all-commands-section {
+            padding: 4rem 0;
+            scroll-margin-top: 100px;
+        }
+        .commands-container {
+            background: rgba(20, 20, 30, 0.3);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(187, 0, 255, 0.3);
+            border-radius: 30px;
+            padding: 3rem;
+        }
+        .commands-category {
+            margin-bottom: 2.5rem;
+        }
+        .commands-category h3 {
+            font-size: 1.8rem;
+            color: #bb00ff;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        .command-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(187, 0, 255, 0.2);
+            border-radius: 15px;
+            padding: 0.8rem 1rem;
+            transition: all 0.3s ease;
+        }
+        .command-item:hover {
+            border-color: #ff00ff;
+            transform: translateX(-5px);
+        }
+        .command-name {
+            color: #bb00ff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: monospace;
+        }
+        .command-desc {
+            color: #b0b0b0;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.1rem; }
+            .bot-shape { width: 150px; height: 150px; }
+            .buttons { flex-direction: column; width: 100%; max-width: 300px; }
+            .btn { width: 100%; }
+            .section-title { font-size: 2.3rem; }
+            .privacy-card { padding: 2rem 1.5rem; }
+            .privacy-card h2 { font-size: 2rem; }
+            .privacy-link-btn { font-size: 1.1rem; padding: 1rem 2rem; }
+            .triangle-1 { border-left-width: 250px; border-right-width: 250px; border-bottom-width: 450px; }
+            .triangle-2 { border-left-width: 220px; border-right-width: 220px; border-bottom-width: 380px; }
+            .commands-container { padding: 1.5rem; }
+        }
         @media (max-width: 480px) {
-            .intro-title { font-size: 1.7rem; }
-            .header-content { flex-direction: column; gap: 10px; }
-            .logo { font-size: 1.4rem; }
-            .add-bot-btn { font-size: 0.9rem; padding: 10px 25px; }
-            .video-container { height: 250px; }
-            .caption { padding: 18px; font-size: 0.95rem; }
-            .section-title { font-size: 1.6rem; }
+            .hero h1 { font-size: 2.2rem; }
         }
     </style>
 </head>
 <body>
-    <div class="bg-animation"></div>
-    
-    <header>
-        <div class="header-content">
-            <div class="logo">FlixerX</div>
-            <a href="https://discord.com/oauth2/authorize?client_id=1356316450616508657&permissions=8&integration_type=0&scope=bot" target="_blank" class="add-bot-btn">
-                أضف البوت
-            </a>
-        </div>
-    </header>
-    
-    <div class="hero-section">
-        <div class="bot-logo-container">
-            <div class="bot-ring"></div>
-            <div class="bot-icon">
-                <div class="play-symbol"></div>
-            </div>
-        </div>
+    <div class="background-shapes">
+        <div class="triangle-1"></div>
+        <div class="triangle-2"></div>
+        <div class="triangle-3"></div>
     </div>
-    
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
     <div class="container">
-        <div class="intro-section">
-            <h1 class="intro-title">حماية قوية لخادمك على Discord</h1>
-            <p class="intro-text">
-                FlixerX هو بوت حماية متطور وسريع يوفر لخادمك أقصى درجات الأمان من الهجمات والتخريب،
-                مع ميزات إضافية للأذكار الإسلامية. بوت موثوق يدعم اللغة العربية بالكامل ويعمل بكفاءة عالية.
-            </p>
-        </div>
-
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">🛡️</div>
-                <h3 class="feature-title">حماية متقدمة</h3>
-                <p class="feature-desc">
-                    حماية شاملة ضد جميع أنواع الهجمات والتخريب. يمنع البوت أي محاولة لتدمير خادمك بسرعة فائقة ويحافظ على أمان أعضائك.
-                </p>
+        <div class="hero">
+            <div class="bot-shape">
+                <svg viewBox="0 0 200 200" width="100%" height="100%">
+                    <defs>
+                        <linearGradient id="botGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#bb00ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ff00ff;stop-opacity:1" />
+                        </linearGradient>
+                        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                            <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <polygon points="100,20 180,160 20,160" fill="none" stroke="url(#botGradient)" stroke-width="8" filter="url(#glow)" />
+                </svg>
             </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">📿</div>
-                <h3 class="feature-title">الأذكار الإسلامية</h3>
-                <p class="feature-desc">
-                    ميزة فريدة لإرسال الأذكار والأدعية الإسلامية تلقائياً في خادمك. يساعد على نشر الخير والذكر بين أعضاء السيرفر.
-                </p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">⚡</div>
-                <h3 class="feature-title">سريع ومفهوم</h3>
-                <p class="feature-desc">
-                    واجهة بسيطة وسهلة الاستخدام بدون تعقيد. البوت سريع جداً في الاستجابة ويدعم اللغة العربية بشكل كامل وواضح.
-                </p>
-            </div>
-        </div>
-
-        <div class="trust-section">
-            <h2 class="trust-title">لماذا تثق في FlixerX؟</h2>
-            <p class="trust-text">
-                نحن نضع خصوصيتك وأمانك في المقام الأول. البوت لا يقوم بحفظ أي بيانات خاصة أو محادثات من خادمك.
-                كل ما يفعله هو حمايتك وتوفير الخدمات المطلوبة دون أي تدخل في خصوصيتك.
-                استخدمه بكل ثقة وطمأنينة! 🔒
-            </p>
-        </div>
-
-        <h2 class="section-title">شروحات الفيديو</h2>
-        
-        <div class="video-wrapper">
-            <div class="video-card">
-                <div class="video-container">
-                    <iframe src="https://www.youtube.com/embed/BBxrBp4AIhw" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-                </div>
-                <div class="caption">
-                    دليل شامل عن ميزات حماية البوت - تعلم كيف تحمي سيرفرك من الهجمات والتعديلات غير المصرح بها
-                </div>
-            </div>
-        </div>
-
-        <div class="video-wrapper">
-            <div class="video-card">
-                <div class="video-container">
-                    <iframe src="https://www.youtube.com/embed/BBxrBp4AIhw" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-                </div>
-                <div class="caption">
-                    شرح تفصيلي إضافي لميزات FlixerX - اكتشف المزيد من الإمكانيات القوية للبوت
-                </div>
-            </div>
-        </div>
-
-        <!-- قسم الأوامر -->
-        <div class="commands-section">
-            <h2 class="section-title">أوامر البوت الشاملة</h2>
             
-            <div class="commands-intro">
-                <p class="commands-intro-text">
-                    يوفر لك FlixerX مجموعة كاملة من الأوامر القوية لإدارة سيرفرك بكفاءة عالية. 
-                    جميع الأوامر سهلة الاستخدام ومصممة خصيصاً للمجتمع العربي.
-                    اكتشف القوة الحقيقية للتحكم الكامل في خادمك! 🚀
-                </p>
+            <h1>FlixerX Bot</h1>
+            <p>بوت متكامل لإدارة وحماية وتطوير سيرفرك على ديسكورد بسرعة وسهولة مع أدوات وحماية متقدمة</p>
+            
+            <div class="buttons">
+                <a href="https://discord.com/oauth2/authorize?client_id=1356316450616508657&permissions=8&integration_type=0&scope=bot" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-discord"></i> إضافة البوت
+                </a>
+                <a href="https://privacy-flixerx.netlify.app/" target="_blank" class="btn btn-outline">
+                    <i class="fas fa-shield-alt"></i> سياسة الخصوصية
+                </a>
             </div>
+        </div>
 
-            <div class="commands-categories">
+        <section class="features">
+            <h2 class="section-title">✨ المميزات الأساسية</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-tools"></i></div>
+                    <h3>أدوات إدارة</h3>
+                    <p>أدوات متكاملة لإدارة سيرفرك بكفاءة وسهولة تامة</p>
+                    <a href="#all-commands" class="commands-link-btn">
+                        <i class="fas fa-arrow-down"></i> الانتقال إلى الأوامر
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>حماية متقدمة</h3>
+                    <p>نظام حماية ذكي للحفاظ على أمان سيرفرك من المخربين</p>
+                    <a href="#all-commands" class="commands-link-btn">
+                        <i class="fas fa-arrow-down"></i> الانتقال إلى الأوامر
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>أوامر سريعة</h3>
+                    <p>أوامر سلسة وسهلة الاستخدام لجميع أفراد السيرفر</p>
+                    <a href="#all-commands" class="commands-link-btn">
+                        <i class="fas fa-arrow-down"></i> الانتقال إلى الأوامر
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-mosque"></i></div>
+                    <h3>أوامر الأذكار</h3>
+                    <p>أذكار إسلامية تلقائية، أذكار الصباح والمساء، والنوم</p>
+                    <a href="#all-commands" class="commands-link-btn">
+                        <i class="fas fa-arrow-down"></i> الانتقال إلى الأوامر
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="privacy-link-section">
+            <div class="privacy-card">
+                <i class="fas fa-lock"></i>
+                <h2>سياسة الخصوصية</h2>
+                <p>للمزيد من التفاصيل حول كيفية تعامل FlixerX مع بياناتك، يرجى زيارة صفحة سياسة الخصوصية</p>
+                <a href="https://privacy-flixerx.netlify.app/" target="_blank" class="privacy-link-btn">
+                    <span>عرض سياسة الخصوصية</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- قسم جميع الأوامر -->
+        <section id="all-commands" class="all-commands-section">
+            <h2 class="section-title">📋 جميع أوامر FlixerX</h2>
+            <div class="commands-container">
                 <!-- أوامر الإدارة والحماية -->
-                <div class="category-section">
-                    <h3 class="category-title">
-                        <span class="category-icon">🛡️</span>
-                        أوامر الإدارة والحماية
-                    </h3>
+                <div class="commands-category">
+                    <h3><i class="fas fa-shield-alt"></i> أوامر الإدارة والحماية</h3>
                     <div class="commands-grid">
-                        <div class="command-card">
-                            <div class="command-name">/ban</div>
-                            <div class="command-desc">حظر عضو من السيرفر نهائياً - حماية قوية ضد المخربين والمزعجين</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/unban</div>
-                            <div class="command-desc">إلغاء الحظر عن عضو محظور مسبقاً - امنح فرصة ثانية</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/kick</div>
-                            <div class="command-desc">طرد عضو من السيرفر - إجراء تحذيري سريع وفعال</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/timeout</div>
-                            <div class="command-desc">كتم عضو لمدة محددة - وسيلة مثالية لتهدئة النقاشات الحادة</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/untimeout</div>
-                            <div class="command-desc">إلغاء الكتم عن عضو - إعادة صلاحيات التحدث فوراً</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/warn</div>
-                            <div class="command-desc">إعطاء تحذير رسمي لعضو - نظام تحذيرات احترافي لإدارة السلوكيات</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/warnings</div>
-                            <div class="command-desc">عرض تحذيرات عضو معين - تتبع سجل المخالفات بسهولة</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/remove-warn</div>
-                            <div class="command-desc">حذف تحذير من عضو - امسح السجل ومنح بداية جديدة</div>
-                        </div>
+                        <div class="command-item"><span class="command-name">/ban</span><div class="command-desc">حظر عضو من السيرفر</div></div>
+                        <div class="command-item"><span class="command-name">/unban</span><div class="command-desc">إلغاء حظر عضو</div></div>
+                        <div class="command-item"><span class="command-name">/kick</span><div class="command-desc">طرد عضو من السيرفر</div></div>
+                        <div class="command-item"><span class="command-name">/timeout</span><div class="command-desc">كتم عضو مؤقتاً</div></div>
+                        <div class="command-item"><span class="command-name">/untimeout</span><div class="command-desc">إلغاء كتم عضو</div></div>
+                        <div class="command-item"><span class="command-name">/warn</span><div class="command-desc">تحذير عضو</div></div>
+                        <div class="command-item"><span class="command-name">/warnings</span><div class="command-desc">عرض تحذيرات عضو</div></div>
+                        <div class="command-item"><span class="command-name">/remove-warn</span><div class="command-desc">حذف تحذير</div></div>
                     </div>
                 </div>
 
                 <!-- أوامر إدارة القنوات -->
-                <div class="category-section">
-                    <h3 class="category-title">
-                        <span class="category-icon">🔒</span>
-                        أوامر إدارة القنوات
-                    </h3>
+                <div class="commands-category">
+                    <h3><i class="fas fa-lock"></i> أوامر إدارة القنوات</h3>
                     <div class="commands-grid">
-                        <div class="command-card">
-                            <div class="command-name">/lock</div>
-                            <div class="command-desc">قفل القناة - امنع الأعضاء من الكتابة في حالات الطوارئ</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/unlock</div>
-                            <div class="command-desc">فتح القناة - اسمح بالكتابة من جديد بعد القفل</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/hide</div>
-                            <div class="command-desc">إخفاء القناة - اجعل القناة غير مرئية للأعضاء العاديين</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/show</div>
-                            <div class="command-desc">إظهار القناة - اجعل القناة المخفية مرئية مرة أخرى</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/clear</div>
-                            <div class="command-desc">حذف عدد محدد من الرسائل - تنظيف سريع للقنوات المزدحمة</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/protection</div>
-                            <div class="command-desc">كشف مستوى حماية القناة - تأكد من إعدادات الأمان</div>
-                        </div>
+                        <div class="command-item"><span class="command-name">/lock</span><div class="command-desc">قفل القناة</div></div>
+                        <div class="command-item"><span class="command-name">/unlock</span><div class="command-desc">فتح القناة</div></div>
+                        <div class="command-item"><span class="command-name">/hide</span><div class="command-desc">إخفاء القناة</div></div>
+                        <div class="command-item"><span class="command-name">/show</span><div class="command-desc">إظهار القناة</div></div>
+                        <div class="command-item"><span class="command-name">/clear</span><div class="command-desc">حذف رسائل</div></div>
+                        <div class="command-item"><span class="command-name">/protection</span><div class="command-desc">حماية القناة</div></div>
                     </div>
                 </div>
 
-                <!-- أوامر المعلومات والعرض -->
-                <div class="category-section">
-                    <h3 class="category-title">
-                        <span class="category-icon">📊</span>
-                        أوامر المعلومات والعرض
-                    </h3>
+                <!-- أوامر المعلومات -->
+                <div class="commands-category">
+                    <h3><i class="fas fa-info-circle"></i> أوامر المعلومات</h3>
                     <div class="commands-grid">
-                        <div class="command-card">
-                            <div class="command-name">/avatar</div>
-                            <div class="command-desc">عرض صورة البروفايل بجودة عالية - شاهد أفاتار أي عضو</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/server-avatar</div>
-                            <div class="command-desc">عرض أفاتار السيرفر المخصص - صورة البروفايل الخاصة بالسيرفر</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/banner</div>
-                            <div class="command-desc">عرض بانر العضو - شاهد الخلفية الشخصية للأعضاء</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/server-banner</div>
-                            <div class="command-desc">عرض بانر السيرفر - خلفية الخادم الاحترافية</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/server-icon</div>
-                            <div class="command-desc">عرض أيقونة السيرفر - لوجو الخادم بدقة عالية</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/user-info</div>
-                            <div class="command-desc">عرض معلومات تفصيلية عن أي عضو - تاريخ الانضمام، الرتب، والمزيد</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/server-info</div>
-                            <div class="command-desc">عرض معلومات السيرفر الكاملة - إحصائيات شاملة عن خادمك</div>
-                        </div>
+                        <div class="command-item"><span class="command-name">/avatar</span><div class="command-desc">عرض صورة العضو</div></div>
+                        <div class="command-item"><span class="command-name">/banner</span><div class="command-desc">عرض بانر العضو</div></div>
+                        <div class="command-item"><span class="command-name">/user-info</span><div class="command-desc">معلومات العضو</div></div>
+                        <div class="command-item"><span class="command-name">/server-info</span><div class="command-desc">معلومات السيرفر</div></div>
+                        <div class="command-item"><span class="command-name">/server-icon</span><div class="command-desc">أيقونة السيرفر</div></div>
                     </div>
                 </div>
 
                 <!-- أوامر الرتب والرسائل -->
-                <div class="category-section">
-                    <h3 class="category-title">
-                        <span class="category-icon">👑</span>
-                        أوامر الرتب والرسائل
-                    </h3>
+                <div class="commands-category">
+                    <h3><i class="fas fa-crown"></i> أوامر الرتب والرسائل</h3>
                     <div class="commands-grid">
-                        <div class="command-card">
-                            <div class="command-name">/role</div>
-                            <div class="command-desc">منح أو إزالة رتبة من عضو - إدارة الصلاحيات بكل سهولة</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/say</div>
-                            <div class="command-desc">إرسال رسالة من البوت - انشر إعلانات رسمية باسم البوت</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/embed</div>
-                            <div class="command-desc">إنشاء رسالة مدمجة احترافية - تصميمات جذابة وملونة</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/embed-edit</div>
-                            <div class="command-desc">تعديل رسالة مدمجة موجودة - حدّث إعلاناتك بسهولة</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/dm</div>
-                            <div class="command-desc">إرسال رسالة خاصة لأي عضو - تواصل مباشر وسري</div>
-                        </div>
+                        <div class="command-item"><span class="command-name">/role</span><div class="command-desc">إدارة الرتب</div></div>
+                        <div class="command-item"><span class="command-name">/say</span><div class="command-desc">إرسال رسالة</div></div>
+                        <div class="command-item"><span class="command-name">/embed</span><div class="command-desc">رسالة منسقة</div></div>
+                        <div class="command-item"><span class="command-name">/dm</span><div class="command-desc">رسالة خاصة</div></div>
                     </div>
                 </div>
 
-                <!-- أوامر الميزات الخاصة -->
-                <div class="category-section">
-                    <h3 class="category-title">
-                        <span class="category-icon">✨</span>
-                        الميزات الخاصة والمتقدمة
-                    </h3>
+                <!-- أوامر الأذكار -->
+                <div class="commands-category">
+                    <h3><i class="fas fa-mosque"></i> أوامر الأذكار</h3>
                     <div class="commands-grid">
-                        <div class="command-card">
-                            <div class="command-name">/search-script</div>
-                            <div class="command-desc">تفعيل/إلغاء نظام البحث في السكربتات - ميزة بحث ذكية ومتطورة</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/بحث-السكربتات</div>
-                            <div class="command-desc">نفس الأمر السابق بالعربية - سهولة أكبر للمستخدمين العرب</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/random-scripts</div>
-                            <div class="command-desc">تفعيل/إلغاء السكربتات العشوائية - محتوى متنوع ومميز</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/suggestions</div>
-                            <div class="command-desc">تفعيل نظام الاقتراحات - اجمع أفكار أعضائك بطريقة منظمة</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/اقتراحات</div>
-                            <div class="command-desc">نفس الأمر السابق بالعربية - راحة أكبر في الاستخدام</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/bad-words</div>
-                            <div class="command-desc">عرض قائمة الكلمات السيئة - نظام فلترة تلقائي للمحتوى المسيء</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/auto-aline</div>
-                            <div class="command-desc">تفعيل/إلغاء الخط التلقائي - فواصل جميلة بين الرسائل</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/auto-message</div>
-                            <div class="command-desc">نظام الرسائل التلقائية - رسائل دورية لتفاعل مستمر</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/tax</div>
-                            <div class="command-desc">حساب الضريبة - أداة مفيدة لحسابات البيع والشراء</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/evaluation</div>
-                            <div class="command-desc">تفعيل نظام التقييمات - اجمع آراء الأعضاء بطريقة احترافية</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/نظام-التقييمات</div>
-                            <div class="command-desc">نفس الأمر السابق بالعربية - تقييمات شاملة بلغتك</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/athkar</div>
-                            <div class="command-desc">تفعيل الأذكار التلقائية - أذكار إسلامية تُرسل تلقائياً كل 15 دقيقة</div>
-                        </div>
-                        <div class="command-card">
-                            <div class="command-name">/help</div>
-                            <div class="command-desc">عرض قائمة المساعدة الكاملة - دليل شامل لجميع أوامر البوت</div>
-                        </div>
+                        <div class="command-item"><span class="command-name">/athkar</span><div class="command-desc">تفعيل الأذكار التلقائية</div></div>
+                        <div class="command-item"><span class="command-name">/اذكار</span><div class="command-desc">عرض أذكار اليوم</div></div>
+                        <div class="command-item"><span class="command-name">/morning</span><div class="command-desc">أذكار الصباح</div></div>
+                        <div class="command-item"><span class="command-name">/evening</span><div class="command-desc">أذكار المساء</div></div>
+                        <div class="command-item"><span class="command-name">/sleep</span><div class="command-desc">أذكار النوم</div></div>
+                        <div class="command-item"><span class="command-name">/wake</span><div class="command-desc">أذكار الاستيقاظ</div></div>
+                    </div>
+                </div>
+
+                <!-- الميزات الخاصة -->
+                <div class="commands-category">
+                    <h3><i class="fas fa-star"></i> الميزات الخاصة</h3>
+                    <div class="commands-grid">
+                        <div class="command-item"><span class="command-name">/ticket</span><div class="command-desc">نظام التذاكر</div></div>
+                        <div class="command-item"><span class="command-name">/suggestions</span><div class="command-desc">نظام الاقتراحات</div></div>
+                        <div class="command-item"><span class="command-name">/bad-words</span><div class="command-desc">كلمات ممنوعة</div></div>
+                        <div class="command-item"><span class="command-name">/tax</span><div class="command-desc">حساب الضريبة</div></div>
+                        <div class="command-item"><span class="command-name">/evaluation</span><div class="command-desc">نظام التقييمات</div></div>
+                        <div class="command-item"><span class="command-name">/help</span><div class="command-desc">قائمة المساعدة</div></div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- قسم التذاكر -->
-        <div class="ticket-section">
-            <div class="ticket-highlight">
-                <h3 class="ticket-title">🎫 نظام التذاكر الاحترافي</h3>
-                <p class="ticket-desc">
-                    نظام تذاكر متطور يساعدك على تنظيم استفسارات ومشاكل الأعضاء بشكل احترافي. 
-                    كل عضو يمكنه فتح تذكرة خاصة للتواصل مع الإدارة بسرية وخصوصية تامة. 
-                    مثالي لخوادم الدعم الفني والمجتمعات الكبيرة!
-                </p>
-                <div class="ticket-command">/ticket</div>
+        <footer class="footer">
+            <p>© 2025 FlixerX - جميع الحقوق محفوظة</p>
+            <div class="footer-links">
+                <a href="https://discord.gg/QsX5eRhVEJ" target="_blank"><i class="fab fa-discord"></i> دعم</a>
+                <a href="https://privacy-flixerx.netlify.app/" target="_blank"><i class="fas fa-lock"></i> الخصوصية</a>
+                <a href="#"><i class="fas fa-envelope"></i> تواصل</a>
             </div>
-
-            <div class="video-wrapper">
-                <div class="video-card">
-                    <div class="video-container">
-                        <iframe src="https://www.youtube.com/embed/CzM2NP_XwbI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-                    </div>
-                    <div class="caption">
-                        شرح تفصيلي لنظام التذاكر - تعلم كيفية إعداد وإدارة نظام دعم فني احترافي في سيرفرك
-                    </div>
-                </div>
-            </div>
-        </div>
-
+        </footer>
     </div>
 
-    <footer>
-        <div class="footer-content">
-            <p class="footer-text">© 2025 FlixerX - جميع الحقوق محفوظة</p>
-        </div>
-    </footer>
-
+    <!-- سكربت لضمان عمل روابط الانتقال -->
+    <script>
+        document.querySelectorAll('.commands-link-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
